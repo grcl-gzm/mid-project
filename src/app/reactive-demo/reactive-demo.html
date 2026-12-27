@@ -1,0 +1,49 @@
+<h2>Reactive Programming Demo</h2>
+
+<p>Prepared by: Graciela Gozum</p>
+
+<div class="demo">
+<!-- ACTIVITY 1 -->
+  <h3>1. Creating Observables</h3>
+  <button (click)="runCreation()">Run of / range / from</button>
+  <button (click)="runAjax()">Run ajax</button>
+  <p>ajax :- {{ ajaxResult() }}</p>
+
+<hr>
+<!-- ACTIVITY 2 -->
+<h3>2. Subscribing (next, error, complete)</h3>
+<button (click)="runObserver()">Subscribe to numbers$</button>
+<p>numbers :- {{ numbers().join(', ') }}</p>
+<p>val1 (sum) :- {{ val1() }}</p>
+
+<hr>
+<!-- ACTIVITY 3 -->
+<h3>3. Operators: filter, map, pipe</h3>
+  <button (click)="runOperators()">Run filter + map</button>
+  <p>processedNumbers :- {{ processedNumbers().join(', ') }}</p>
+  <p>val3 (sum) :- {{ val3() }}</p>
+
+<hr>
+<!-- ACTIVITY 4 -->
+  <h3>4. interval and fromEvent</h3>
+
+  <button (click)="startInterval()">Start interval</button>
+  <button (click)="stopInterval()">Stop interval</button>
+
+  <p>Seconds :- {{ ticks() }}</p>
+  <p>Mouse clicks on this page :- {{ clicks() }}</p>
+
+  <hr>
+  <!-- ACTIVITY 5 -->
+     <h3>5. Your own Observable</h3>
+  <button (click)="runCustom(false)">Run (complete)</button>
+  <button (click)="runCustom(true)">Run (error)</button>
+  <ol>
+    @for (line of log(); track $index) {
+      <li>{{ line }}</li>
+    }
+  </ol>
+
+
+</div>
+
